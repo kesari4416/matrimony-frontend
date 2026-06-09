@@ -4,11 +4,13 @@ import api from "@/lib/api";
 import ProfileCard from "@/components/ProfileCard";
 import { Button } from "@/components/ui/button";
 import { Heart, ShieldCheck, Phone, Sparkles, ArrowRight } from "lucide-react";
+import { useT } from "@/i18n/LanguageContext";
 
 const HERO = "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBjb3VwbGUlMjB0cmFkaXRpb25hbCUyMGRyZXNzfGVufDB8fHx8MTc4MDk4MzQwN3ww&ixlib=rb-4.1.0&q=85";
 const ACCENT = "https://images.unsplash.com/photo-1699764681875-dd04ce36b1c3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxtYXJpZ29sZCUyMGZsb3dlciUyMGRlY29yYXRpb25zfGVufDB8fHx8MTc4MDk4MzQwN3ww&ixlib=rb-4.1.0&q=85";
 
 export default function Landing() {
+  const { t } = useT();
   const [previews, setPreviews] = useState([]);
 
   useEffect(() => {
@@ -26,28 +28,25 @@ export default function Landing() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-36">
           <div className="max-w-2xl text-white">
             <div className="ornament-divider mb-6 text-[#E29E21]">
-              <span className="text-xs uppercase tracking-[0.3em]">Trusted Local Matrimony</span>
+              <span className="text-xs uppercase tracking-[0.3em]">{t("trusted_local")}</span>
             </div>
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] mb-6">
-              Sacred bonds,<br />
-              <span className="text-[#E29E21] italic">handpicked with care.</span>
+              {t("hero_title_1")}<br />
+              <span className="text-[#E29E21] italic">{t("hero_title_2")}</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/85 mb-8 leading-relaxed">
-              Sakhya is a personally-run matrimony brokerage. Every profile is verified, every introduction guided.
-              View bio details for just ₹99 — contact details remain protected, shared only after we connect with both families.
-            </p>
+            <p className="text-lg md:text-xl text-white/85 mb-8 leading-relaxed">{t("hero_subtitle")}</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/register"><Button data-testid="hero-register-btn" size="lg" className="bg-[#C5A059] text-white hover:bg-[#A68444] h-12 px-7">
-                Join for ₹99 <ArrowRight className="ml-2 w-4 h-4" />
+                {t("join_99")} <ArrowRight className="ml-2 w-4 h-4" />
               </Button></Link>
               <Link to="/login"><Button data-testid="hero-login-btn" size="lg" variant="outline" className="h-12 px-7 bg-white/10 backdrop-blur-sm border-white/40 text-white hover:bg-white/20 hover:text-white">
-                Already a member
+                {t("already_member")}
               </Button></Link>
             </div>
             <div className="mt-10 flex items-center gap-8 text-sm">
-              <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#E29E21]" /> Verified profiles</div>
-              <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#E29E21]" /> Personal broker</div>
-              <div className="flex items-center gap-2"><Heart className="w-4 h-4 text-[#E29E21]" fill="#E29E21" /> Family-first</div>
+              <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#E29E21]" /> {t("verified_profiles")}</div>
+              <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#E29E21]" /> {t("personal_broker")}</div>
+              <div className="flex items-center gap-2"><Heart className="w-4 h-4 text-[#E29E21]" fill="#E29E21" /> {t("family_first")}</div>
             </div>
           </div>
         </div>
@@ -57,19 +56,16 @@ export default function Landing() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="ornament-divider mb-4">
-            <span className="text-xs uppercase tracking-[0.3em]">Why Sakhya</span>
+            <span className="text-xs uppercase tracking-[0.3em]">{t("why_sakhya")}</span>
           </div>
-          <h2 className="font-serif text-4xl md:text-5xl text-maroon mb-4">A broker who knows the families.</h2>
-          <p className="text-neutral-700 text-lg leading-relaxed">
-            Unlike algorithmic apps, Sakhya is run by a real local broker. We meet families, verify backgrounds,
-            and only share contact information once both sides agree.
-          </p>
+          <h2 className="font-serif text-4xl md:text-5xl text-maroon mb-4">{t("broker_knows")}</h2>
+          <p className="text-neutral-700 text-lg leading-relaxed">{t("broker_desc")}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { icon: ShieldCheck, title: "Privacy first", desc: "Photos blurred, contacts hidden — until we facilitate a proper introduction." },
-            { icon: Sparkles, title: "Categorised search", desc: "Browse by religion, caste, community, and sub-community with hierarchical filters." },
-            { icon: Heart, title: "Personal touch", desc: "Direct WhatsApp/call with the broker. No bots, no spam, only intent-driven matches." },
+            { icon: ShieldCheck, title: t("privacy_first"), desc: t("privacy_desc") },
+            { icon: Sparkles, title: t("categorised_search"), desc: t("categorised_desc") },
+            { icon: Heart, title: t("personal_touch"), desc: t("personal_touch_desc") },
           ].map((f, i) => (
             <div key={i} className="bg-white border border-[#E5E0D8] rounded-xl p-8 lift-on-hover">
               <div className="w-12 h-12 rounded-full bg-[#C5A059]/15 flex items-center justify-center mb-4">
@@ -88,17 +84,15 @@ export default function Landing() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
             <div>
               <div className="ornament-divider mb-3">
-                <span className="text-xs uppercase tracking-[0.3em]">Featured Matches</span>
+                <span className="text-xs uppercase tracking-[0.3em]">{t("featured_matches")}</span>
               </div>
-              <h2 className="font-serif text-4xl md:text-5xl text-maroon">A glimpse into our circle.</h2>
-              <p className="text-neutral-700 mt-2 max-w-xl">
-                Photos and full identities are revealed only to paid members through us. Join for ₹99 to view detailed bios.
-              </p>
+              <h2 className="font-serif text-4xl md:text-5xl text-maroon">{t("glimpse")}</h2>
+              <p className="text-neutral-700 mt-2 max-w-xl">{t("glimpse_desc")}</p>
             </div>
-            <Link to="/register"><Button data-testid="preview-cta-btn" className="bg-maroon text-white hover:bg-[#5A1720]">Unlock profiles</Button></Link>
+            <Link to="/register"><Button data-testid="preview-cta-btn" className="bg-maroon text-white hover:bg-[#5A1720]">{t("unlock_profiles")}</Button></Link>
           </div>
           {previews.length === 0 ? (
-            <div className="text-center text-neutral-600 italic py-16">No profiles listed yet. Check back soon.</div>
+            <div className="text-center text-neutral-600 italic py-16">{t("no_profiles_yet")}</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {previews.map((p) => (
@@ -117,12 +111,10 @@ export default function Landing() {
             <div className="absolute inset-0 bg-gradient-to-l from-transparent to-white" />
           </div>
           <div className="relative p-10 md:p-16 max-w-2xl">
-            <h2 className="font-serif text-4xl md:text-5xl text-maroon mb-4">Ready to find your partner?</h2>
-            <p className="text-neutral-700 mb-6 text-lg leading-relaxed">
-              Pay a one-time ₹99 access fee. View detailed bios. Express interest. We do the rest — personally.
-            </p>
+            <h2 className="font-serif text-4xl md:text-5xl text-maroon mb-4">{t("ready_partner")}</h2>
+            <p className="text-neutral-700 mb-6 text-lg leading-relaxed">{t("pay_one_time")}</p>
             <Link to="/register"><Button data-testid="cta-bottom-btn" size="lg" className="bg-[#C5A059] text-white hover:bg-[#A68444] h-12 px-7">
-              Register for ₹99 <ArrowRight className="ml-2 w-4 h-4" />
+              {t("register_for_99")} <ArrowRight className="ml-2 w-4 h-4" />
             </Button></Link>
           </div>
         </div>
